@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nour’s Corner ☕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS مدمج وجاهز للهواتف -->
+  <style>
+    :root {
+      --coffee-dark: #2b1b12;
+      --coffee-mid: #3e261a;
+      --coffee-light: #5c3b28;
+      --text-light: #f5eadd;
+      --icon-color: #e0c6a0;
+    }
+
+    html, body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, var(--coffee-dark), var(--coffee-mid));
+      color: var(--text-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      transition: background 0.6s ease;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      left: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-light);
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .theme-btn {
+      background: var(--coffee-light);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      color: var(--text-light);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .container {
+      background: linear-gradient(180deg, rgba(46, 29, 20, 0.9), rgba(30, 18, 12, 0.95));
+      padding: 40px 30px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      width: 350px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .avatar {
+      font-size: 50px;
+      background: var(--coffee-light);
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.3);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .username {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .bio {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-bottom: 20px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coffee-light);
+      color: var(--text-light);
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon path {
+      fill: var(--icon-color);
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .decor {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      opacity: 0.15;
+      fill: var(--coffee-light);
+      pointer-events: none;
+    }
+
+    .decor-coffee {
+      bottom: 10px;
+      right: 20px;
+    }
+
+    .decor-cupcake {
+      bottom: 60px;
+      left: 20px;
+    }
+
+    body[data-theme='light'] {
+      background: linear-gradient(180deg, #f6e4d2, #f0d4b5);
+      color: #3b2a20;
+    }
+
+    body[data-theme='light'] .container {
+      background: rgba(255,255,255,0.9);
+      color: #3b2a20;
+    }
+
+    body[data-theme='light'] .btn {
+      background: #d5b89f;
+      color: #3b2a20;
+    }
+
+    body[data-theme='light'] .icon path {
+      fill: #3b2a20;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        height: auto;
+        padding: 20px;
+        overflow: visible;
+      }
+
+      .container {
+        width: 90%;
+        padding: 30px 20px;
+      }
+
+      .avatar {
+        width: 70px;
+        height: 70px;
+      }
+
+      .username {
+        font-size: 1.2rem;
+      }
+
+      .bio {
+        font-size: 1rem;
+      }
+
+      .btn {
+        padding: 10px;
+        font-size: 0.9rem;
+        gap: 6px;
+      }
+
+      .icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .footer {
+        font-size: 0.8rem;
+      }
+
+      .decor {
+        width: 80px;
+        height: 80px;
+        opacity: 0.1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo" style="font-family: 'Pacifico', cursive; font-size: 2rem;">☕ Nour’s Corner</h1>
+    <button id="themeToggle" class="theme-btn">🌙 / ☀️</button>
+  </header>
+
+  <main class="container">
+    <div class="avatar">
+      <img src="genshin-impact-pumpkin-pfp-01.jpg" alt="Nour" />
+    </div>
+    <h2 class="username">诺尔</h2>
+    <p class="bio" style="font-family: 'Poppins', sans-serif; font-size: 1.2rem;">Hey!</p>
+
+    <nav class="links">
+      <a href="https://www.youtube.com/channel/UCIvGkDDHrL29ErLzADSmiWQ?si=Yo2Xr-ocewfPpkWm" class="btn">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="#FF0000" d="M23.5 6.2s-.2-1.7-.8-2.5c-.8-.8-1.8-.8-2.2-.9C17.3 2.5 12 2.5 12 2.5h0s-5.3 0-8.5.3c-.5 0-1.4.1-2.2.9-.6.8-.8 2.5-.8 2.5S0 8.1 0 9.9v4.2c0 1.8.3 3.7.3 3.7s.2 1.7.8 2.5c.8.8 1.9.8 2.4.9 1.8.1 7.8.3 7.8.3s5.3 0 8.5-.3c.5 0 1.4-.1 2.2-.9.6-.8.8-2.5.8-2.5s.3-1.9.3-3.7V9.9c0-1.8-.3-3.7-.3-3.7zM9.8 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        YouTube
+      </a>
+
+      <a href="https://www.tiktok.com/@user2539006118320?_r=1&_t=ZS-91Ln1Ry69nZ" class="btn">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="#00F2EA" d="M9 3v12.1c0 3.3 2.7 6 6 6 3.3 0 6-2.7 6-6v-3h-3v3c0 1.7-1.3 3-3 3-1.7 0-3-1.3-3-3V6H9z"/></svg>
+        TikTok
+      </a>
+
+      <a href="https://www.instagram.com/x0ixoxo_xoxoi0x?igsh=cW5vbDhiNzlkYTBm" class="btn">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="#E4405F" d="M7.5 2h9A5.5 5.5 0 0122 7.5v9a5.5 5.5 0 01-5.5 5.5h-9A5.5 5.5 0 012 16.5v-9A5.5 5.5 0 017.5 2zm4.5 4a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm4.8-8.9a1.2 1.2 0 11-2.4 0 1.2 1.2 0 012.4 0z"/></svg>
+        Instagram
+      </a>
+
+      <a href="https://www.snapchat.com/add/nouri1105?share_id=3W3uN9Ufgpg&locale=en-GB" class="btn">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="#FFFC00" d="M12 2C6 2 2 6.2 2 12c0 4.5 3.2 8.2 7.5 8.9V22h5v-1.1c4.3-.7 7.5-4.4 7.5-8.9 0-5.8-4-10-10-10z"/></svg>
+        Snapchat
+      </a>
+
+      <a href="#" class="btn" style="opacity:0.5; cursor: not-allowed;">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="#888" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 17.5a7.5 7.5 0 110-15 7.5 7.5 0 010 15z"/></svg>
+        Twitter (Unavailable)
+      </a>
+
+      <a href="#" class="btn" style="opacity:0.5; cursor: not-allowed;">
+        <svg class="icon" viewBox="0 0 24 24"><path fill="#888" d="M12 2l4 4-4 4-4-4 4-4zm0 12l4 4-4 4-4-4 4-4z"/></svg>
+        Kick (Unavailable)
+      </a>
+    </nav>
+
+    <footer class="footer" style="font-family: 'Pacifico', cursive; font-size: 1rem;">Take a sip</footer>
+  </main>
+
+  <svg class="decor decor-coffee" viewBox="0 0 120 120">
+    <g>
+      <rect x="10" y="30" width="70" height="50" rx="10" />
+      <ellipse cx="45" cy="30" rx="35" ry="10" />
+      <path d="M80 40 q20 0 20 15 q0 15 -20 15" />
+    </g>
+  </svg>
+
+  <svg class="decor decor-cupcake" viewBox="0 0 120 120">
+    <g>
+      <rect x="20" y="55" width="80" height="30" rx="8" />
+      <path d="M30 55 q30 -20 60 0" />
+      <circle cx="60" cy="35" r="6" />
+    </g>
+  </svg>
+
+  <script src="script.js"></script>
+  <link rel="stylesheet" href="snow.css">
+  <script src="snow.js"></script>
+</body>
+</html>
